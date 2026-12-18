@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 - 2026-12-18
+
+Renamed from Video Scripts to Views to Visits, with a description that leads with the result. The skill itself is unchanged.
+
+- The plugin, the skill and the command are now `views-to-visits`, so the command is `/views-to-visits:views-to-visits`.
+- The repository moved to github.com/juliandickie/views-to-visits. GitHub redirects the old address.
+- If you installed it as `video-scripts`, uninstall that copy and install `views-to-visits`.
+
 ## 0.1.0 - 2026-12-10
 
 First release as a plugin. The skill itself was first written on 2026-12-08.

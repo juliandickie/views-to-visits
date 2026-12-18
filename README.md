@@ -1,6 +1,8 @@
-# Video Scripts
+# Views to Visits
 
-A free Claude plugin that helps a professional or service business plan, write and check short talking-to-camera videos that bring enquiries. It suits reels, TikToks, YouTube Shorts and 30 to 90 second clips for a health practice, a law firm, a trade or an agency.
+Short videos that turn people who watch into people who book.
+
+Views to Visits is a free Claude plugin that helps a professional or service business plan, write and check short talking-to-camera videos that bring enquiries. It suits reels, TikToks, YouTube Shorts and 30 to 90 second clips for a health practice, a law firm, a trade or an agency.
 
 It works in four steps:
 
@@ -28,29 +30,29 @@ Set it up once on a computer. It then works in every Claude app on the same acco
 1. In Claude, open Settings, then Capabilities, and turn on "Code execution and file creation".
 2. Open Plugins in the sidebar. If the sidebar shows Customize instead, open Customize, then Plugins.
 3. Select Add, then Add marketplace.
-4. Type `juliandickie/video-scripts-plugin` and add it.
-5. Find Video Scripts in the list and add it.
+4. Type `juliandickie/views-to-visits` and add it.
+5. Find Views to Visits in the list and add it.
 
 On a Team or Enterprise plan, your organisation's Owner may need to turn on skills and code execution first. To get updates, open the marketplace and select Check for updates, or turn on Sync automatically. If you also use Claude Code and sign in with the same account, the plugin appears there too.
 
 ### In Claude Code
 
 1. Start Claude Code.
-2. Type `/plugin marketplace add juliandickie/video-scripts-plugin` and press Return.
-3. Type `/plugin install video-scripts@video-scripts-plugin` and press Return.
+2. Type `/plugin marketplace add juliandickie/views-to-visits` and press Return.
+3. Type `/plugin install views-to-visits@views-to-visits` and press Return.
 4. Start a new session.
 
-Video Scripts is also listed in the [outfit](https://github.com/juliandickie/outfit) and [loadout](https://github.com/juliandickie/ai-loadout) catalogues. If you already use one of them, install it from there instead, with `/plugin install video-scripts@outfit` or `/plugin install video-scripts@loadout`.
+Views to Visits is also listed in the [outfit](https://github.com/juliandickie/outfit) and [loadout](https://github.com/juliandickie/ai-loadout) catalogues. If you already use one of them, install it from there instead, with `/plugin install views-to-visits@outfit` or `/plugin install views-to-visits@loadout`.
 
-A marketplace you add yourself in Claude Code does not update on its own. Turn on auto-update under `/plugin`, then Marketplaces, or run `claude plugin update video-scripts@video-scripts-plugin` now and then (end it with `@outfit` or `@loadout` if you installed from there).
+A marketplace you add yourself in Claude Code does not update on its own. Turn on auto-update under `/plugin`, then Marketplaces, or run `claude plugin update views-to-visits@views-to-visits` now and then (end it with `@outfit` or `@loadout` if you installed from there).
 
 ### As a skill file
 
-If you can't add a marketplace, build a `video-scripts.skill` file as "For maintainers" shows below. In Claude, open Plugins, select Add, then Upload skill (or Upload plugin), and add the file. In Claude Code, run `unzip video-scripts.skill -d ~/.claude/skills` instead, then start a new session. An uploaded file never updates, so upload a new one after each release.
+If you can't add a marketplace, build a `views-to-visits.skill` file as "For maintainers" shows below. In Claude, open Plugins, select Add, then Upload skill (or Upload plugin), and add the file. In Claude Code, run `unzip views-to-visits.skill -d ~/.claude/skills` instead, then start a new session. An uploaded file never updates, so upload a new one after each release.
 
 ## Using it
 
-Type "Help me write a video script" in a chat, or paste a script and ask Claude to check it. In Claude Code, `/video-scripts:video-scripts` starts it by name.
+Type "Help me write a video script" in a chat, or paste a script and ask Claude to check it. In Claude Code, `/views-to-visits:views-to-visits` starts it by name.
 
 ## For maintainers
 
@@ -63,7 +65,7 @@ node tests/drawing.test.mjs
 Build the skill file:
 
 ```bash
-cd skills && zip -r ../video-scripts.skill video-scripts -x '*.DS_Store'
+cd skills && zip -r ../views-to-visits.skill views-to-visits -x '*.DS_Store'
 ```
 
 With each release, raise `version` in both files under `.claude-plugin/` and add a line to [CHANGELOG.md](CHANGELOG.md). Installs only pick up a change when the version rises.
@@ -78,4 +80,4 @@ Julian Dickie, Pro Marketing - [github.com/juliandickie](https://github.com/juli
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Section 133 of the Health Practitioner Regulation National Law, quoted in `skills/video-scripts/ahpra-rules.md`, is Queensland legislation under its own CC BY 4.0 licence.
+MIT. See [LICENSE](LICENSE). Section 133 of the Health Practitioner Regulation National Law, quoted in `skills/views-to-visits/ahpra-rules.md`, is Queensland legislation under its own CC BY 4.0 licence.

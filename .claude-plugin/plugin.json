@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "video-scripts",
-  "version": "0.1.0",
-  "description": "Plan, write and check short talking-to-camera videos that bring enquiries, for professionals and service businesses. Builds a brief once, matches each video to how ready the viewer is, scores the script on a drawing, and writes the filming brief. Applies AHPRA's advertising rules for Australian registered health practitioners and Queensland's rules for real estate agents.",
+  "name": "views-to-visits",
+  "version": "0.2.0",
+  "description": "Short videos that turn people who watch into people who book. Plans, writes and checks talking-to-camera videos for professionals and service businesses. It builds a brief once, matches each video to how ready the viewer is, scores the script on a drawing and writes the filming brief. Applies AHPRA's advertising rules for Australian registered health practitioners and Queensland's rules for real estate agents.",
   "author": {
     "name": "Julian Dickie"
   },
   "license": "MIT",
-  "homepage": "https://github.com/juliandickie/video-scripts-plugin",
+  "homepage": "https://github.com/juliandickie/views-to-visits",
   "keywords": [
     "video",
     "scripts",

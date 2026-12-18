@@ -1,11 +1,11 @@
 ---
-name: video-scripts
+name: views-to-visits
 description: "Use to plan, write, check or improve short talking-to-camera video scripts, such as reels, TikToks, YouTube Shorts or 30 to 90 second clips, for a professional or service business (health practitioners, lawyers, trades, agencies). Triggers on 'write me a video script', 'script for a reel', 'what video should I make', 'check my script', 'make this video better' or a pasted script. Builds a brief once per business, then picks one of five video types matched to how ready the viewer is (story, reframe, quick win, method, what to expect), writes the script with three openings to test, scores each part on a drawing and suggests changes. Also writes videos for a placement (booking page, reminders, Google profile), outlines one-to-one sales videos, plans a month or a launch, and writes the filming brief. Applies AHPRA's advertising rules for Australian registered health practitioners, and Queensland's for real estate agents. Not for editing video (talking-head-recut) or writing paid ads (10x-facebook-ads)."
 metadata:
   adapted-from: "The Method type uses Kane Kallaway's five-part structure and bridge picture (professional-script.skill, 2026-12-06), with a proof part added. The brief, the five types, the rules, the scoring and the drawing code were written for Pro Marketing on 2026-12-08."
 ---
 
-# Video scripts
+# Views to Visits
 
 This skill helps a professional turn their know-how into short videos that bring enquiries. It builds a brief once, so later videos start from it. Each video is one of five types, matched to how ready the viewer is, from someone who has not noticed the problem to someone about to book. The skill writes the script with three openings to test, scores each part, checks the rules, suggests line changes and hands back a script ready to film. A drawing shows how complete the script is at every step.
 
@@ -319,6 +319,6 @@ Never replace the drawing with a description. If none of these work, say so in o
 
 ## Installing this skill for a client
 
-The skill ships as the video-scripts plugin, at github.com/juliandickie/video-scripts-plugin. On claude.ai or in the Claude desktop app, the client first turns on code execution, under Settings, then Capabilities, then "Code execution and file creation". Then they open Plugins in the sidebar (on some accounts, Customize, then Plugins), select Add, then Add marketplace, enter `juliandickie/video-scripts-plugin`, and add Video Scripts from the list. In Claude Code, they run `/plugin marketplace add juliandickie/video-scripts-plugin`, then `/plugin install video-scripts@video-scripts-plugin`, and start a new session.
+The skill ships as the Views to Visits plugin, at github.com/juliandickie/views-to-visits. On claude.ai or in the Claude desktop app, the client first turns on code execution, under Settings, then Capabilities, then "Code execution and file creation". Then they open Plugins in the sidebar (on some accounts, Customize, then Plugins), select Add, then Add marketplace, enter `juliandickie/views-to-visits`, and add Views to Visits from the list. In Claude Code, they run `/plugin marketplace add juliandickie/views-to-visits`, then `/plugin install views-to-visits@views-to-visits`, and start a new session.
 
-A client who cannot add a marketplace uploads a `video-scripts.skill` file instead, built as the repository's README says, with Add, then Upload skill (or Upload plugin). An uploaded file never updates, so send a new one after each change. Either way, the client then types "Help me write a video script".
+A client who cannot add a marketplace uploads a `views-to-visits.skill` file instead, built as the repository's README says, with Add, then Upload skill (or Upload plugin). An uploaded file never updates, so send a new one after each change. Either way, the client then types "Help me write a video script".

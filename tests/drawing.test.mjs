@@ -1,11 +1,11 @@
 // Checks the drawing's script logic, and that SKILL.md, types.md and drawing.html agree.
 // Run from the repo root: node tests/drawing.test.mjs
-// Lives outside skills/, so the .skill file built from skills/video-scripts carries no test.
+// Lives outside skills/, so the .skill file built from skills/views-to-visits carries no test.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
-const read = f => readFileSync(new URL('../skills/video-scripts/' + f, import.meta.url), 'utf8');
+const read = f => readFileSync(new URL('../skills/views-to-visits/' + f, import.meta.url), 'utf8');
 const html = read('drawing.html'), types = read('types.md'), skill = read('SKILL.md');
 const code = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
 
@@ -66,14 +66,14 @@ for (const [k, title] of Object.entries(titles)) {
 }
 
 // Every file a skill file links to by name exists, so a client's packaged copy is never missing one.
-for (const f of readdirSync(new URL('../skills/video-scripts/', import.meta.url)).filter(f => f.endsWith('.md'))) {
+for (const f of readdirSync(new URL('../skills/views-to-visits/', import.meta.url)).filter(f => f.endsWith('.md'))) {
   for (const [, target] of read(f).matchAll(/\]\(([\w.-]+\.(?:md|html))\)/g)) {
-    assert.ok(existsSync(new URL('../skills/video-scripts/' + target, import.meta.url)), `${f} links to missing ${target}`);
+    assert.ok(existsSync(new URL('../skills/views-to-visits/' + target, import.meta.url)), `${f} links to missing ${target}`);
   }
 }
 // Every "section N of ahpra-rules.md" or "qld-real-estate-rules.md sections N and M" pointer names a section that exists.
 const rules = /section (\d+) of (ahpra-rules|qld-real-estate-rules)\.md|(ahpra-rules|qld-real-estate-rules)\.md,? sections? (\d+)(?: and (\d+))?/g;
-for (const f of readdirSync(new URL('../skills/video-scripts/', import.meta.url)).filter(f => f.endsWith('.md')))
+for (const f of readdirSync(new URL('../skills/views-to-visits/', import.meta.url)).filter(f => f.endsWith('.md')))
   for (const m of read(f).matchAll(rules)) {
     const target = (m[2] || m[3]) + '.md';
     for (const n of [m[1], m[4], m[5]].filter(Boolean))
@@ -87,13 +87,13 @@ const means = { 1: 'Treat any positive statement', 7: 'Result images', 9: 'Show 
 // Inside ahpra-rules.md, bare pointers after "as", "to", "in", "and" or "(" are checked too, as in "as item 11 says".
 // Other bare forms, such as "see item 11", are not.
 const pointers = f => f === 'ahpra-rules.md' ? /(?:section 7, |\b(?:as|to|in|and) |\()items? (\d+)(?: and (\d+))?/g : /(?<!qld-real-estate-rules\.md,? )section 7, items? (\d+)(?: and (\d+))?/g;
-for (const f of readdirSync(new URL('../skills/video-scripts/', import.meta.url)).filter(f => f.endsWith('.md')))
+for (const f of readdirSync(new URL('../skills/views-to-visits/', import.meta.url)).filter(f => f.endsWith('.md')))
   for (const m of read(f).matchAll(pointers(f)))
     for (const n of m.slice(1).filter(Boolean))
       assert.ok(item(n).startsWith(means[n] ?? '\0'), `${f} points to section 7, item ${n}: if it means the cosmetic list, add it to means, otherwise fix the pointer or this pattern`);
 
 // Every 'file.md, "Heading"' pointer names a heading or a bold lead-in in that file.
-for (const f of readdirSync(new URL('../skills/video-scripts/', import.meta.url)).filter(f => f.endsWith('.md')))
+for (const f of readdirSync(new URL('../skills/views-to-visits/', import.meta.url)).filter(f => f.endsWith('.md')))
   for (const [, target, name] of read(f).matchAll(/(\w[\w-]*\.md)\)?, "([^"]+)"/g)) {
     const t = read(target);
     assert.ok(['\n## ', '\n### ', '**'].some(p => t.includes(p + name)), `${f} points to missing "${name}" in ${target}`);

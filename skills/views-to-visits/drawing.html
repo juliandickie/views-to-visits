@@ -95,7 +95,9 @@ missing:{fill:"none",stroke:"var(--border-stronger,#9a988f)",ink:"var(--text-sec
 drafted:{fill:"var(--bg-neutral,#f1efe8)",stroke:"var(--border-stronger,#9a988f)",ink:"var(--text-primary,#1f1f1f)",dash:"",mark:""}};
 const INK="var(--text-primary,#1f1f1f)",MUTED="var(--text-secondary,#5f5e5a)";
 const stage=STAGES.some(s=>s[0]===D.stage)?D.stage:"learn";
-const sugs=D.suggestions||[],OPEN=(D.openings||[]).slice(0,3);
+const sugs=D.suggestions||[],OPEN=D.openings||[];
+// An opening after the first may carry its own line 2, which replaces the script's line 2 when that opening is picked.
+const own2=OPEN.map((o,i)=>i&&o.line2?i+1:0).filter(Boolean),also2=own2.length?", apart from line 2 in opening"+(own2.length>1?"s ":" ")+own2.join(", ").replace(/, (\d+)$/," and $1"):"";
 const S={type:TYPES[D.type]?D.type:"method",sel:null,view:"new",hook:0,keep:sugs.map(s=>s.on!==false)};
 const NS="http://www.w3.org/2000/svg",svg=document.getElementById("vs-svg");
 const $=id=>document.getElementById(id);
@@ -161,7 +163,7 @@ const rep={},ins={},out=[];
 sugs.forEach((s,i)=>{if(!S.keep[i])return;const at=(+s.line||0)-1;if(s.op==="replace")rep[at]=s;else(ins[at]=ins[at]||[]).push(s);});
 (ins[-1]||[]).forEach(s=>out.push({text:s.text,part:s.part,isNew:true}));
 L.forEach((l,i)=>{const r=rep[i];if(r){if(String(r.text||"").trim())out.push({text:r.text,part:r.part||l.part,isNew:true});}else out.push(l);(ins[i]||[]).forEach(s=>out.push({text:s.text,part:s.part,isNew:true}));});return out;}
-function applied(){const L=base().slice();const o=OPEN[S.hook];if(stage!=="learn"&&!(stage==="polish"&&S.view==="old")&&S.hook>0&&o&&L.length)L[0]={text:o.text,part:beats()[0].k,tag:"Opening "+(S.hook+1)};return L;}
+function applied(){const L=base().slice();const o=OPEN[S.hook];if(stage!=="learn"&&!(stage==="polish"&&S.view==="old")&&S.hook>0&&o&&L.length){const tag="Opening "+(S.hook+1);L[0]={text:o.text,part:beats()[0].k,tag};if(o.line2&&L.length>1)L[1]={text:o.line2,part:L[1].part,tag};}return L;}
 const openText=i=>i===0&&base()[0]?base()[0].text:OPEN[i].text;
 function opening(lines){return ty().early.map(([lab,k,max])=>[lab,max===0?(lines[0]||{}).part===k:lines.slice(0,max+1).some(l=>l.part===k)]);}
 function renderScore(){let h;const big='<div style="font-size:16px;font-weight:500;text-align:center">';
@@ -189,8 +191,8 @@ const is=c.issues||[];let h='<div class="vs-card" style="border-left:3px solid '
 is.forEach(i=>{h+='<div style="margin-top:8px"><span class="vs-chip" style="color:var(--text-warning,#854f0b)">'+(i.line?"Line "+esc(i.line):"Whole script")+"</span>"+marks(i.text||"")+'<div class="vs-k">'+marks(i.rule||"")+"</div>"+(i.fix?'<div><span class="vs-k">Fix · </span>'+marks(i.fix)+"</div>":"")+"</div>";});
 $("vs-check").innerHTML=h+"</div>";}
 function renderOpenings(){if(stage==="learn"||stage==="build"||!OPEN.length){$("vs-open").innerHTML="";return;}
-let h='<div class="vs-card"><div class="vs-k">'+(OPEN.length>1?"Openings to test. Film all of them, because only the first line changes. Pick the one to post first.":"The opening, with what is on screen and in the shot.")+'</div>';
-OPEN.forEach((o,i)=>{h+='<label style="display:flex;gap:10px;padding:10px 0;border-top:0.5px solid var(--border,#e3e1da)"><input type="radio" name="vs-hook" data-h="'+i+'"'+(S.hook===i?" checked":"")+' style="margin-top:5px;width:16px;height:16px;flex:none"><span style="flex:1;min-width:0"><span class="vs-chip">'+(i+1)+'</span><span class="vs-k">'+esc(o.angle||"")+(i===0?" · in the script":"")+'</span><span style="display:block;font-size:15px;margin-top:2px">'+marks(openText(i))+"</span>"+(o.screen?'<span class="vs-k" style="display:block">On screen · '+marks(o.screen)+"</span>":"")+(o.shot?'<span class="vs-k" style="display:block">Shot · '+marks(o.shot)+"</span>":"")+"</span></label>";});
+let h='<div class="vs-card"><div class="vs-k">'+(OPEN.length>1?"Openings to test. Film all of them, because only the first line changes"+also2+". Pick the one to post first.":"The opening, with what is on screen and in the shot.")+'</div>';
+OPEN.forEach((o,i)=>{h+='<label style="display:flex;gap:10px;padding:10px 0;border-top:0.5px solid var(--border,#e3e1da)"><input type="radio" name="vs-hook" data-h="'+i+'"'+(S.hook===i?" checked":"")+' style="margin-top:5px;width:16px;height:16px;flex:none"><span style="flex:1;min-width:0"><span class="vs-chip">'+(i+1)+'</span><span class="vs-k">'+esc(o.angle||"")+(i===0?" · in the script":"")+'</span><span style="display:block;font-size:15px;margin-top:2px">'+marks(openText(i))+"</span>"+(i&&o.line2?'<span style="display:block;font-size:15px;margin-top:2px"><span class="vs-k">Its own line 2 · </span>'+marks(o.line2)+"</span>":"")+(o.screen?'<span class="vs-k" style="display:block">On screen · '+marks(o.screen)+"</span>":"")+(o.shot?'<span class="vs-k" style="display:block">Shot · '+marks(o.shot)+"</span>":"")+"</span></label>";});
 $("vs-open").innerHTML=h+"</div>";
 $("vs-open").querySelectorAll("input[data-h]").forEach(r=>r.onchange=()=>{S.hook=+r.getAttribute("data-h");update();});}
 function renderSugs(){if(stage!=="polish"||!sugs.length){$("vs-sugs").innerHTML="";return;}
@@ -212,7 +214,7 @@ if(miss.length)h+='<div class="vs-k" style="margin-top:6px">Not in the script ye
 if(ph)h+='<div class="vs-k" style="margin-top:4px"><span class="vs-ph">[Brackets]</span> mark details only you know. Fill them in before you film.</div>';
 $("vs-script").innerHTML=h+"</div>";
 $("vs-script").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.view=b.getAttribute("data-v");update();});
-const cp=$("vs-copy");if(cp)cp.onclick=()=>{const t=L.map(l=>l.text).join("\n")+(OPEN.length?"\n\n"+(OPEN.length>1?"Openings to test (only the first line changes):":"Opening:")+"\n"+OPEN.map((o,i)=>(i+1)+". "+openText(i)+(o.screen?" (on screen: "+o.screen+")":"")).join("\n"):"");const done=()=>cp.textContent="Copied",fail=()=>cp.textContent="Select the lines to copy";try{navigator.clipboard.writeText(t).then(done,fail);}catch(e){fail();}};}
+const cp=$("vs-copy");if(cp)cp.onclick=()=>{const t=L.map(l=>l.text).join("\n")+(OPEN.length?"\n\n"+(OPEN.length>1?"Openings to test (only the first line changes"+also2+"):":"Opening:")+"\n"+OPEN.map((o,i)=>(i+1)+". "+openText(i)+(o.screen?" (on screen: "+o.screen+")":"")+(i&&o.line2?"\n   Line 2: "+o.line2:"")).join("\n"):"");const done=()=>cp.textContent="Copied",fail=()=>cp.textContent="Select the lines to copy";try{navigator.clipboard.writeText(t).then(done,fail);}catch(e){fail();}};}
 function message(x){let p=x.prompt;const bits=[];if(x.withChoices){if(stage==="polish"&&sugs.length){const k=[];S.keep.forEach((v,i)=>{if(v)k.push(i+1);});bits.push("keep changes: "+(k.join(", ")||"none"));}if(OPEN.length>1)bits.push("opening: "+(S.hook+1));}if(stage==="learn"&&x.withType)bits.push(ty().name);return bits.length?p+" ("+bits.join("; ")+")":p;}
 function renderActions(){const a=D.actions||[],can=typeof window.sendPrompt==="function";
 $("vs-actions").innerHTML=a.map((x,i)=>can?'<button data-a="'+i+'">'+esc(x.label)+" ↗</button>":'<span class="vs-k">Next, tell Claude "'+esc(message(x))+'"</span>').join("");

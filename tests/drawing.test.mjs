@@ -12,7 +12,9 @@ const code = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
 // Runs the drawing against stub elements and returns them by id.
 function render(data, navigator = {}) {
   const els = {};
-  const stub = () => ({ style: {}, innerHTML: '', setAttribute() {}, appendChild: c => c, addEventListener() {}, querySelectorAll: () => [], getBoundingClientRect: () => ({ width: 680 }) });
+  // querySelectorAll('[data-x]') returns the elements its innerHTML carries, kept as .found, so a test can fire their handlers.
+  const stub = () => { const e = { style: {}, innerHTML: '', setAttribute() {}, appendChild: c => c, addEventListener() {}, getBoundingClientRect: () => ({ width: 680 }),
+    querySelectorAll: sel => { const a = (sel.match(/data-(\w+)/) || [])[1]; return e.found = a ? [...e.innerHTML.matchAll(new RegExp(`data-${a}="([^"]*)"`, 'g'))].map(m => ({ getAttribute: () => m[1] })) : []; } }; return e; };
   const document = {
     documentElement: stub(),
     createElementNS: stub,
@@ -47,6 +49,26 @@ const draft = render({ stage: 'draft', type: 'method', lines: [{ text: 'Hi' }, {
 assert.match(draft['vs-score'].innerHTML, /! Hook in sentence 1/);
 assert.equal(draft['vs-open'].innerHTML.match(/type="radio"/g).length, 3);
 assert.match(draft['vs-open'].innerHTML, /margin-top:2px">Hi</);
+
+// Every opening shows, and an opening after the first may carry its own line 2.
+const six = { stage: 'polish', type: 'reframe', lines: [{ text: 'L1', part: 'belief' }, { text: 'L2', part: 'flip' }, { text: 'L3', part: 'why' }],
+  openings: [1, 2, 3, 4, 5, 6].map(n => ({ text: 'O' + n })) };
+six.openings[5].line2 = 'O6 two';
+const sixEls = render(six);
+assert.equal(sixEls['vs-open'].innerHTML.match(/type="radio"/g).length, 6);
+assert.match(sixEls['vs-open'].innerHTML, /only the first line changes, apart from line 2 in opening 6\./);
+assert.match(sixEls['vs-open'].innerHTML, /Its own line 2 · <\/span>O6 two/);
+// Picking opening 6 changes lines 1 and 2, picking opening 5 only line 1, and the original view changes neither.
+sixEls['vs-open'].found[5].onchange();
+assert.deepEqual(scriptLines(sixEls), ['O6', 'O6 two', 'L3']);
+sixEls['vs-script'].found.find(b => b.getAttribute() === 'old').onclick();
+assert.deepEqual(scriptLines(sixEls), ['L1', 'L2', 'L3']);
+sixEls['vs-script'].found.find(b => b.getAttribute() === 'new').onclick();
+sixEls['vs-open'].found[4].onchange();
+assert.deepEqual(scriptLines(sixEls), ['O5', 'L2', 'L3']);
+// The first opening is the script's own line 1, so a line 2 on it is ignored.
+const first = render({ ...six, openings: [{ text: 'O1', line2: 'x' }, { text: 'O2' }] })['vs-open'].innerHTML;
+assert.doesNotMatch(first, /Its own line 2|apart from/);
 
 // Every type renders in every stage without throwing.
 for (const type of ['story', 'reframe', 'quick', 'method', 'expect'])
@@ -119,5 +141,9 @@ let copied = '';
 const copyEls = render({ stage: 'final', type: 'expect', lines: [{ text: 'Q', part: 'question' }], openings: [{ text: 'Q', screen: 'S' }] }, { clipboard: { writeText: t => { copied = t; return Promise.resolve(); } } });
 copyEls['vs-copy'].onclick();
 assert.equal(copied, 'Q\n\nOpening:\n1. Q (on screen: S)');
+// Copy script carries an opening's own line 2, and says which opening has one.
+render({ stage: 'final', type: 'expect', lines: [{ text: 'Q', part: 'question' }, { text: 'R', part: 'steps' }], openings: [{ text: 'Q' }, { text: 'P', line2: 'P2' }] },
+  { clipboard: { writeText: t => { copied = t; return Promise.resolve(); } } })['vs-copy'].onclick();
+assert.equal(copied, 'Q\nR\n\nOpenings to test (only the first line changes, apart from line 2 in opening 2):\n1. Q\n2. P\n   Line 2: P2');
 
 console.log('drawing tests passed');

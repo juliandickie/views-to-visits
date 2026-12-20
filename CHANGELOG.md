@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 2026-12-20
+
+The drawing shows every opening, and an opening can have its own line 2.
+
+- The openings card shows every opening in the data. Before, it showed the first three and dropped the rest without saying so.
+- An opening after the first may carry `line2`, its own line 2, for when the script's line 2 does not follow it. The card shows it under that opening and says which opening has one. Picking that opening puts it in the script as line 2, and Copy script includes it.
+- The skill still writes three openings for a feed video, or more when the person asks. It gives an opening its own line 2 only when line 2 does not follow it.
+
 ## 0.2.0 - 2026-12-18
 
 Renamed from Video Scripts to Views to Visits, with a description that leads with the result. The skill itself is unchanged.

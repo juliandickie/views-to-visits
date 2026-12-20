@@ -39,7 +39,7 @@ Reframe, Quick win and Method each have a proof part. In a Story or What to expe
 
 ## Openings
 
-The opening is the first sentence, and it decides whether anyone watches the rest. Every script for the feed gets three openings, each from a different angle. A placement gets one (see "Testing them").
+The opening is the first sentence, and it decides whether anyone watches the rest. Every script for the feed gets three openings, each from a different angle, or more when the person asks for more. A placement gets one (see "Testing them").
 
 1. **Their words.** The problem as the client says it. "Does your back seize up by three o'clock?"
 2. **A scene.** A moment they recognise. "It's the night before your appointment, and you can't switch off."
@@ -50,7 +50,9 @@ The opening is the first sentence, and it decides whether anyone watches the res
 
 Each opening must work with the rest of the script unchanged, so only line 1 changes. The opening rule in types.md applies to the script's own line 1. Another opening may come from a different angle, as long as it still does the first part's job (in What to expect, it still raises the question the video answers) and line 2 still follows it. For each one, give what is in the shot in the first second, and up to six words of on-screen text, because many people watch without sound.
 
-**Testing them.** Film all three in one session. Post one first, and use the others on later posts or as trial posts where the platform offers them. Keep the opening that holds more viewers past the first few seconds, which most platforms show in their insights. Record the winner in the brief's "Videos made". A placement plays in one slot, so give it one opening, and keep the three-opening test for the feed.
+**Its own line 2.** Prefer openings that line 2 follows. If an opening worth testing needs a different line 2, give it its own line 2, which does the same part's job and leads into line 3. Nothing else changes. The first opening never has one, because it is the script's own line 1.
+
+**Testing them.** Film them all in one session, each with its own line 2 if it has one. Post one first, and use the others on later posts or as trial posts where the platform offers them. Keep the opening that holds more viewers past the first few seconds, which most platforms show in their insights. Record the winner in the brief's "Videos made". A placement plays in one slot, so give it one opening, and keep the three-opening test for the feed.
 
 ## Rules that always apply
 
@@ -154,7 +156,7 @@ For an unregistered health worker in any state, such as a naturopath, write no c
 | "How do I film this?", "what gear do I need?" | Write the filming brief from filming.md. |
 | A launch (a book, a program, a new service) | Run "Launches" below. |
 | "Do I need a release?", filming staff, customers or a home | Answer from consent.md, in one or two lines. |
-| "Make it more viral" | Sharpen the three openings. Keep the parts, because they turn views into enquiries. |
+| "Make it more viral" | Sharpen the openings. Keep the parts, because they turn views into enquiries. |
 | Not a professional (a coach, a shop, a creator) | Fine. The types work for any offer built on know-how. |
 | A video link | Say you cannot watch videos from links, and ask them to paste the words. |
 | "Show me examples" | Show the learn stage. They can switch between the five types. |
@@ -222,17 +224,17 @@ Write suggestions for each part below 2, biggest gap first, so missing parts com
 2. Restore the opening rule if it is broken.
 3. Keep it within the length from step 3. If a change would take it past that, shorten or cut another line in the same set.
 4. Follow every rule above. Use brackets for real details, make no guarantees and invent no stories.
-5. If a suggestion replaces line 1, the first opening shows the new line, so the other two openings must still fit after it.
+5. If a suggestion replaces line 1, the first opening shows the new line, so the other openings must still fit after it. If one replaces line 2, each opening with its own line 2 must still lead into line 3.
 
 Show the polish stage with every suggestion ticked. Outside the drawing, tell them they can untick any change, switch between the original and the changed script, and pick the opening to post first. Then they select the button for the final script.
 
 ## Step 5 of 5, ready to film
 
-Apply exactly the changes they kept, and put their chosen opening as line 1. If they unticked a fix the check made, handle it as "When they push back" says. A button message names both. Otherwise, use their words, and if they do not say, apply all the changes and keep the first opening. Fill in any bracketed details they have given.
+Apply exactly the changes they kept, and put their chosen opening as line 1, with its own line 2 if it has one. If they unticked a fix the check made, handle it as "When they push back" says. A button message names both. Otherwise, use their words, and if they do not say, apply all the changes and keep the first opening. Fill in any bracketed details they have given.
 
 Then score again honestly, and run the same check again. Do not assume every part is now strong.
 
-Show the final stage with `before` set to the step 3 scores, and no suggestions. Give the script as plain text they can copy, followed by the openings to test, each with its on-screen text. Save a copy they can keep (the drawing as a page, or as an HTML file). In agency work, save the script in the client's folder as brief.md describes, and add the video to the brief's "Videos made". For a practitioner, give the brief as one block to keep the first time, as brief.md describes, and each time the "Videos made" entry to add, with the results in brackets until a week after posting.
+Show the final stage with `before` set to the step 3 scores, and no suggestions. Give the script as plain text they can copy, followed by the openings to test, each with its on-screen text and any line 2 of its own. Save a copy they can keep (the drawing as a page, or as an HTML file). In agency work, save the script in the client's folder as brief.md describes, and add the video to the brief's "Videos made". For a practitioner, give the brief as one block to keep the first time, as brief.md describes, and each time the "Videos made" entry to add, with the results in brackets until a week after posting.
 
 Then give the filming brief from filming.md, short for a single video, and for a video with a comment keyword, the automatic reply's text from the brief, or a draft with brackets for the price, times and link if the brief has none. For a no-price home (see "Queensland real estate agents"), the draft has no price bracket (qld-real-estate-rules.md section 1). Nor does a draft for a treatment whose result comes from a prescription-only medicine (ahpra-rules.md section 7, item 12). Run the check on the reply too. For a placement, say what to measure and the figure to record before it goes live. Then offer the next video, the next type in the starter set.
 
@@ -309,7 +311,7 @@ Never replace the drawing with a description. If none of these work, say so in o
 3. **Method extras.** `method.name` goes on the bridge's sign, `how.steps` (two to four) become its planks, and `cta.label` sits on the way off the far side ("Book a visit", "Get the guide"). Without steps, each `how` line becomes a plank.
 4. **`type`** sets the parts. In the learn stage it sets which example shows first, and the person can switch.
 5. **`lines`** is the script in the order they would say it, in their exact words, one sentence each, tagged with the part it carries, or untagged.
-6. **`openings`** (draft, polish and final stages) holds the openings, three for the feed or one for a placement. The first is always the script's own line 1. In the final stage, put the chosen opening first.
+6. **`openings`** (draft, polish and final stages) holds every opening, three or more for the feed or one for a placement, and the drawing shows them all. The first is always the script's own line 1. An opening after the first may carry `line2`, its own line 2, when the script's line 2 does not follow it. The drawing shows it under that opening, and uses it as the script's line 2 when the person picks that opening. In the final stage, put the chosen opening first. If it has its own line 2, that becomes the script's line 2, so give the old line 2 as `line2` to any opening that the new one does not follow.
 7. **`check`** appears in the draft, polish and final stages. Include it for an AHPRA practitioner, a Queensland real estate agent, a client's voice rules, or another check the person asked for. Leave `issues` empty when nothing needs fixing.
 8. **`suggestions`** (polish stage). `op` is `replace` (swap line N) or `insert` (add after line N, where 0 means at the start). A `replace` with empty text cuts the line. Line numbers count from 1 and refer to the script in the last draft stage the person saw. Inserts after the same line keep their order. Set `"on": false` on a suggestion only if it should start unticked.
 9. **`before`** (final stage) holds the step 3 scores.

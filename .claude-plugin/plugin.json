@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "views-to-visits",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Short videos that turn people who watch into people who book. Plans, writes and checks talking-to-camera videos for professionals and service businesses. It builds a brief once, matches each video to how ready the viewer is, scores the script on a drawing and writes the filming brief. Applies AHPRA's advertising rules for Australian registered health practitioners and Queensland's rules for real estate agents.",
   "author": {
     "name": "Julian Dickie"

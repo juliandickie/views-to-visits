@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 - 2027-01-01
 
 The medicine rules cover more medicines and every business.
 

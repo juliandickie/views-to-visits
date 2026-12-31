@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+The medicine rules cover more medicines and every business.
+
+- They now cover controlled drugs (Schedule 8) and pharmacist-only medicines (Schedule 3) that Appendix H of the Poisons Standard does not list. Before, they covered prescription-only medicines (Schedule 4) alone.
+- They now apply to every Australian business that advertises, such as a clinic owner, beauty salon, pharmacy or online prescribing service. Before, they started only for a practitioner registered with AHPRA.
+- The skill uses one name for all of these, "restricted medicine", explained in SKILL.md and at the top of ahpra-rules.md.
+- The "What to expect" question no longer asks for a price that a rule bars, and the hand-over now carries every note the rules file asks for.
+
 ## 0.3.0 - 2026-12-20
 
 The drawing shows every opening, and an opening can have its own line 2.

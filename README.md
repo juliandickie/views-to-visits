@@ -15,7 +15,7 @@ It also writes videos for a booking page, appointment reminders or a Google Busi
 
 ## Rules for two professions
 
-For Australian registered health practitioners, it checks each script against AHPRA's advertising rules. These include the 2025 rules for higher risk non-surgical cosmetic procedures and the TGA's rules on prescription-only medicines. For Queensland real estate agents, it checks Queensland's advertising rules.
+For Australian registered health practitioners, it checks each script against AHPRA's advertising rules. These include the 2025 rules for higher risk non-surgical cosmetic procedures. For Queensland real estate agents, it checks Queensland's advertising rules. For every Australian business, registered with AHPRA or not, it checks for medicines that may not be advertised to the public, following the TGA's rules.
 
 These checks are research, not legal advice. Each rules file says when its sources were last checked. Ask a lawyer or your indemnity insurer about a borderline video.
 

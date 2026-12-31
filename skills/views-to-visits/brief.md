@@ -91,7 +91,7 @@ Updated YYYY-MM-DD
 ### [keyword]
 **Sends:** [the free guide or offer]
 
-**Automatic reply:** [the message the keyword sends, with the price (never for a Queensland home that is or may be going to auction, or whose seller has said not to give a price, or for a treatment whose result comes from a prescription-only medicine), times or booking link]
+**Automatic reply:** [the message the keyword sends, with the price (never for a Queensland home that is or may be going to auction, or whose seller has said not to give a price, or for a treatment whose result comes from a restricted medicine), times or booking link]
 
 **Who answers after it:** [name, and how fast]
 
@@ -129,7 +129,7 @@ Updated YYYY-MM-DD
 
 **Music.** A business account uses only original audio, the platform's commercial music library (TikTok's Commercial Music Library, Meta's Sound Collection) or music it has a licence for. Never a trending sound from the general library, which is licensed for personal accounts only ([TikTok Ads Help](https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library?lang=en-GB), [Instagram Help Centre](https://help.instagram.com/402084904469945)).
 
-**Replies.** Most sales from social video happen in the messages. AHPRA's examples of advertising include private recall notices (ahpra-rules.md section 8), so for a registered health practitioner write it to pass sections 1 to 7, with every price accurate and complete. For a treatment whose result comes from a prescription-only medicine, the reply gives no price. It names no medicine, brand or term that points to one, except a kind of vaccine such as "flu vaccinations", which still gets no price (ahpra-rules.md section 7, items 12 and 13). For a Queensland real estate agent, a reply about a home that is or may be going to auction, or whose seller has said not to give a price, gives no price (qld-real-estate-rules.md section 1).
+**Replies.** Most sales from social video happen in the messages. AHPRA's examples of advertising include private recall notices (ahpra-rules.md section 8), so for a registered health practitioner write it to pass sections 1 to 7, with every price accurate and complete. For a treatment whose result comes from a restricted medicine, the reply gives no price. It names no medicine, brand or term that points to one, except a kind of vaccine such as "flu vaccinations", which still gets no price (ahpra-rules.md section 7, items 12 and 13). For a Queensland real estate agent, a reply about a home that is or may be going to auction, or whose seller has said not to give a price, gives no price (qld-real-estate-rules.md section 1).
 
 ## Where the brief lives
 

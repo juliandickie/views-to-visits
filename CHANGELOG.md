@@ -5,7 +5,9 @@
 The medicine rules cover more medicines and every business.
 
 - They now cover controlled drugs (Schedule 8) and pharmacist-only medicines (Schedule 3) that Appendix H of the Poisons Standard does not list. Before, they covered prescription-only medicines (Schedule 4) alone.
-- They now apply to every Australian business that advertises, such as a clinic owner, beauty salon, pharmacy or online prescribing service. Before, they started only for a practitioner registered with AHPRA.
+- They now apply to every Australian business that advertises, such as a clinic owner, beauty salon, pharmacy or online prescribing service. A business with no part in a medicine, such as a law firm, may still mention it when nothing promotes it. Before, they started only for a practitioner registered with AHPRA.
+- They cover vaping goods, which have a ban of their own.
+- The AHPRA rules now also apply to a business that is not registered itself but advertises a registered practitioner's service, such as a beauty salon with a nurse injector.
 - The skill uses one name for all of these, "restricted medicine", explained in SKILL.md and at the top of ahpra-rules.md.
 - The "What to expect" question no longer asks for a price that a rule bars, and the hand-over now carries every note the rules file asks for.
 

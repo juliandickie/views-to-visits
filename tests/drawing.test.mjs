@@ -105,7 +105,7 @@ for (const f of readdirSync(new URL('../skills/views-to-visits/', import.meta.ur
 // so renumbering the list fails here. A typo that names another item in means still passes.
 const cosmetic = read('ahpra-rules.md').split('### Higher risk non-surgical cosmetic procedures')[1].split('\n### ')[0];
 const item = n => (cosmetic.match(new RegExp('\\n' + n + '\\. (.*)')) || [])[1] || '';
-const means = { 1: 'Treat any positive statement', 7: 'Result images', 9: 'Show nobody under 18', 11: 'If the script uses result images', 12: 'For a procedure that uses a prescription-only medicine', 13: 'The one exception to item 12' };
+const means = { 1: 'Treat any positive statement', 7: 'Result images', 9: 'Show nobody under 18', 11: 'If the script uses result images', 12: 'Do not name a restricted medicine', 13: 'The one exception to item 12' };
 // Inside ahpra-rules.md, bare pointers after "as", "to", "in", "and" or "(" are checked too, as in "as item 11 says".
 // Other bare forms, such as "see item 11", are not.
 const pointers = f => f === 'ahpra-rules.md' ? /(?:section 7, |\b(?:as|to|in|and) |\()items? (\d+)(?: and (\d+))?/g : /(?<!qld-real-estate-rules\.md,? )section 7, items? (\d+)(?: and (\d+))?/g;

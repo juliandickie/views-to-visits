@@ -128,7 +128,7 @@ Each part scores 0 (missing), 1 (weak) or 2 (strong), with a one-line reason. Th
 4. **Who it suits** (`fit`). Who the visit is for, and when to see someone else first. Strong: honest about both. Weak: "everyone".
 5. **Next step** (`cta`). How to book and what happens after. Strong: the exact step. Weak: "get in touch".
 
-**For a registered health practitioner,** describe the visit, not what it will cure. Prices and rebates must be accurate and complete, and a treatment whose result comes from a prescription-only medicine gives no price (ahpra-rules.md section 7, item 12). No packages or prescribed numbers of visits.
+**For a registered health practitioner,** describe the visit, not what it will cure. Prices and rebates must be accurate and complete, and a treatment whose result comes from a restricted medicine gives no price (ahpra-rules.md section 7, item 12). No packages or prescribed numbers of visits.
 
 **Example.**
 

@@ -126,7 +126,7 @@ These are scripted, scored and drawn like any other video, except the client sto
 
 **Measure:** the enquiry rate on the page.
 
-**For a registered health practitioner:** no patients appear, so no before and after images. The one exception is a higher risk non-surgical cosmetic procedure whose result does not come from a prescription-only medicine or a product that contains one. Its explainer may show them only under every condition in [consent.md](consent.md), "The clinic protocol" (Pro Marketing's rule, 2026-12-09). For platelet-rich plasma, the practice also needs independent advice that allows the images (ahpra-rules.md section 6, "Platelet-rich plasma").
+**For a registered health practitioner:** no patients appear, so no before and after images. The one exception is a higher risk non-surgical cosmetic procedure whose result does not come from a restricted medicine or a product that contains one. Its explainer may show them only under every condition in [consent.md](consent.md), "The clinic protocol" (Pro Marketing's rule, 2026-12-09). For platelet-rich plasma, the practice also needs independent advice that allows the images (ahpra-rules.md section 6, "Platelet-rich plasma").
 
 ### Objection video
 
@@ -142,7 +142,7 @@ These are scripted, scored and drawn like any other video, except the client sto
 
 **Measure:** fewer calls asking the same question before booking, and the page's enquiry rate.
 
-**For a registered health practitioner:** the flip may not knock another treatment, may not say a treatment is painless, pain-free or safe (ahpra-rules.md section 2), and a price must be accurate and complete. A treatment whose result comes from a prescription-only medicine gives no price (ahpra-rules.md section 7, item 12).
+**For a registered health practitioner:** the flip may not knock another treatment, may not say a treatment is painless, pain-free or safe (ahpra-rules.md section 2), and a price must be accurate and complete. A treatment whose result comes from a restricted medicine gives no price (ahpra-rules.md section 7, item 12).
 
 ### Google Business Profile video
 
